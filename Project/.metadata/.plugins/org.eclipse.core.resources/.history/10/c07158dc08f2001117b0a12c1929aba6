@@ -1,0 +1,51 @@
+#include "uart.h"
+#include "stm32f4xx.h"
+
+/*
+ * Only transmit the data
+ */
+
+#define GPIOAEN		(1U<<0)
+#define UART2EN		(1U<<17)
+
+static void compute_uart_bd(uint32_t periph_clk,uint32_t baudrate);
+static void uart_set_baudrate(uint32_t periph_clk,uint32_t baudrate);
+
+void uart_tx_init(void)
+{
+
+	/*
+	 * Enable clock access to GPIOA*/
+	RCC->AHB1ENR |= GPIOAEN;
+
+	 /* Set PA2 mode to alternate function mode (page 185)
+	 */
+	GPIOA->MODER |= (1U<<5);
+	GPIOA->MODER &= ~(1U<<4);
+	/*Set alternate function type to AF7 (UART2_TX)
+	 */
+	GPIO->AFR[0] &= ~(1U<<11);
+	GPIO->AFR[0] |= (7U<<8);
+	/*
+	 * Enable clock access to UART
+	 */
+	RCC->APB1ENR |= UART2EN;
+	/*
+	 * Configure baud rate
+	 */
+	/*
+	 * Configure transfer direction
+	 */
+	/*Unable UART module*/
+}
+
+static void uart_set_baudrate(uint32_t periph_clk,uint32_t baudrate)
+{
+	USART2->BRR = compute_uart_bd(periph_clk,baudrate);
+}
+
+
+static void compute_uart_bd(uint32_t periph_clk,uint32_t baudrate)
+{
+	((periph_clk+(baudrate/2U))/baudrate);
+}

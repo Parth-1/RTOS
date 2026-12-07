@@ -16,3 +16,74 @@ Command-line arguments:  -os win32 -ws win32 -arch x86_64
 
 !ENTRY org.eclipse.cdt.core 1 0 2026-12-06 17:47:55.851
 !MESSAGE Indexed '0_led_driver' (3 sources, 53 headers) in 1.84 sec: 1,954 declarations; 2,863 references; 0 unresolved inclusions; 2 syntax errors; 2 unresolved names (0.042%)
+
+!ENTRY org.eclipse.cdt.core 1 0 2026-12-06 20:35:52.998
+!MESSAGE Indexed '1_uart_driver' (4 sources, 61 headers) in 0.852 sec: 2,872 declarations; 3,853 references; 3 unresolved inclusions; 30 syntax errors; 723 unresolved names (9.7%)
+
+!ENTRY com.st.stm32cube.common.mx 4 0 2026-12-06 21:44:07.295
+!MESSAGE Attempted to use a closed object.
+
+You're trying to call a method of a closed object. Usually, it happens when you
+call the `close()` method of an object (or its owner) prior to calling methods
+of that object.
+
+Another common cause of this exception is working with cached DOM or JavaScript
+objects. For example, if you navigate to another web page and try to call
+a method of a DOM or a JavaScript object from the previous page, you will get
+this exception.
+
+It's also possible that the native Chromium process has crashed. In that case,
+all the objects that belong to that process are closed automatically.
+
+The following article explains this exception in detail: https://links.teamdev.com/jxbrowser-object-closed-exception
+
+!STACK 0
+com.teamdev.jxbrowser.ObjectClosedException: Attempted to use a closed object.
+
+You're trying to call a method of a closed object. Usually, it happens when you
+call the `close()` method of an object (or its owner) prior to calling methods
+of that object.
+
+Another common cause of this exception is working with cached DOM or JavaScript
+objects. For example, if you navigate to another web page and try to call
+a method of a DOM or a JavaScript object from the previous page, you will get
+this exception.
+
+It's also possible that the native Chromium process has crashed. In that case,
+all the objects that belong to that process are closed automatically.
+
+The following article explains this exception in detail: https://links.teamdev.com/jxbrowser-object-closed-exception
+
+	at com.teamdev.jxbrowser.internal.CloseableImpl.checkNotClosed(CloseableImpl.java:41)
+	at com.teamdev.jxbrowser.browser.internal.BrowserImpl.mainFrame(BrowserImpl.java:234)
+	at com.st.microxplorer.plugins.userauth.WebApp.isAuthenticated(WebApp.java:687)
+	at com.st.microxplorer.plugins.userauth.UserAuth.handleAuthentication(UserAuth.java:539)
+	at com.st.microxplorer.plugins.userauth.UserAuth.getSpecificTask(UserAuth.java:374)
+	at com.st.microxplorer.plugins.updater.engine.MainUpdater.loadFirmwareName(MainUpdater.java:2383)
+	at com.st.microxplorer.plugins.updater.Updater.getSpecificTask(Updater.java:386)
+	at com.st.microxplorer.plugins.projectmanager.engine.MainProjectManager.startGenerateCode(MainProjectManager.java:1439)
+	at com.st.stm32cube.common.mx.editor.CubeMxEditor.doGenerate(CubeMxEditor.java:2582)
+	at com.st.stm32cube.common.mx.editor.CubeMxEditor$22.run(CubeMxEditor.java:2282)
+	at com.st.stm32cube.common.mx.oss.core.awtswtbridge.AwtEnvironment$2.run(AwtEnvironment.java:166)
+	at java.desktop/java.awt.event.InvocationEvent.dispatch(InvocationEvent.java:318)
+	at java.desktop/java.awt.EventQueue.dispatchEventImpl(EventQueue.java:773)
+	at java.desktop/java.awt.EventQueue$4.run(EventQueue.java:720)
+	at java.desktop/java.awt.EventQueue$4.run(EventQueue.java:714)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:400)
+	at java.base/java.security.ProtectionDomain$JavaSecurityAccessImpl.doIntersectionPrivilege(ProtectionDomain.java:87)
+	at java.desktop/java.awt.EventQueue.dispatchEvent(EventQueue.java:742)
+	at java.desktop/java.awt.EventDispatchThread.pumpOneEventForFilters(EventDispatchThread.java:203)
+	at java.desktop/java.awt.EventDispatchThread.pumpEventsForFilter(EventDispatchThread.java:124)
+	at java.desktop/java.awt.EventDispatchThread.pumpEventsForHierarchy(EventDispatchThread.java:113)
+	at java.desktop/java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:109)
+	at java.desktop/java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:101)
+	at java.desktop/java.awt.EventDispatchThread.run(EventDispatchThread.java:90)
+
+!ENTRY com.st.stm32cube.ide.mcu.ide 4 0 2026-12-06 21:44:17.423
+!MESSAGE STM32CubeMx project generation failure
+
+!ENTRY org.eclipse.cdt.core 1 0 2026-12-06 21:44:27.615
+!MESSAGE Indexed '1_uart_driver1' (3 sources, 53 headers) in 1.85 sec: 1,954 declarations; 2,863 references; 0 unresolved inclusions; 2 syntax errors; 2 unresolved names (0.042%)
+
+!ENTRY org.eclipse.cdt.core 1 0 2026-12-06 21:49:13.978
+!MESSAGE Indexed '1_led_driver1' (4 sources, 63 headers) in 1.12 sec: 3,273 declarations; 5,396 references; 0 unresolved inclusions; 2 syntax errors; 2 unresolved names (0.023%)

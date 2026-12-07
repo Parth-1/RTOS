@@ -1,0 +1,27 @@
+#include "uart.h"
+#include "stm32f4xx.h"
+
+/*
+ * Only transmit the data
+ */
+
+#define GPIOAEN		(1U<<0)
+
+void uart_tx_init(void)
+{
+	/*
+	 * Enable clock access to GPIOA
+	 * Set PA2 mode to alternate function mode
+	 * Set alternate function type to AF7 (UART2_TX)
+	 */
+	/*
+	 * Enable clock access to UART
+	 */
+	/*
+	 * Configure baud rate
+	 */
+	/*
+	 * Configure transfer direction
+	 */
+	/*Unable UART module
+}
