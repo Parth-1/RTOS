@@ -1,0 +1,7 @@
+18:59:14 **** Incremental Build of configuration Debug for project 0_led_driver ****
+make -j8 all 
+arm-none-eabi-size  0_led_driver.elf 
+   text	   data	    bss	    dec	    hex	filename
+    832	      0	   1568	   2400	    960	0_led_driver.elf
+Finished building: default.size.stdout
+ 
