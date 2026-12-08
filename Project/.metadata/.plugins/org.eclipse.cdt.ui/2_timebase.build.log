@@ -1,0 +1,10 @@
+15:38:29 **** Incremental Build of configuration Debug for project 2_timebase ****
+make -j8 all 
+arm-none-eabi-size  2_timebase.elf 
+   text	   data	    bss	    dec	    hex	filename
+   5476	     96	   1912	   7484	   1d3c	2_timebase.elf
+Finished building: default.size.stdout
+ 
+
+15:38:30 Build Finished. 0 errors, 0 warnings. (took 258ms)
+

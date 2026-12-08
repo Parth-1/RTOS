@@ -1,0 +1,5 @@
+../Src/uart.c:23:5:__io_putchar	1
+../Src/uart.c:29:6:uart_tx_init	1
+../Src/uart.c:62:13:uart_write	2
+../Src/uart.c:76:13:uart_set_baudrate	1
+../Src/uart.c:82:17:compute_uart_bd	1

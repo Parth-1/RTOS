@@ -1,5 +1,7 @@
 #include "uart.h"
 #include "stm32f4xx.h"
+#include "stdio.h"
+#include "stdint.h"
 
 /*
  * Only transmit the data
@@ -12,9 +14,17 @@
 #define UART_BAUDRATE	115200
 #define CR1_TE			(1U<<3)
 #define CR1_UE			(1U<<13)
+#define SR_TXE			(1U<<7)
 
-static void compute_uart_bd(uint32_t periph_clk,uint32_t baudrate);
+static uint16_t compute_uart_bd(uint32_t periph_clk,uint32_t baudrate);
 static void uart_set_baudrate(uint32_t periph_clk,uint32_t baudrate);
+static void uart_write(int ch);
+
+int __io_putchar(int ch)
+{
+	uart_write(ch);
+	return ch;
+}
 
 void uart_tx_init(void)
 {
@@ -29,8 +39,8 @@ void uart_tx_init(void)
 	GPIOA->MODER &= ~(1U<<4);
 	/*Set alternate function type to AF7 (UART2_TX)
 	 */
-	GPIO->AFR[0] &= ~(1U<<11);
-	GPIO->AFR[0] |= (7U<<8);
+	GPIOA->AFR[0] &= ~(1U<<11);
+	GPIOA->AFR[0] |= (7U<<8);
 	/*
 	 * Enable clock access to UART
 	 */
@@ -42,10 +52,25 @@ void uart_tx_init(void)
 	/*
 	 * Configure transfer direction
 	 */
-	USART->CR1 = CR1_TE;
+
+	USART2->CR1 = CR1_TE;
 
 	/*Enable UART module*/
-	USART->CR1 |= CR1_TE;
+	USART2->CR1 |= CR1_UE;
+}
+
+static void uart_write(int ch)
+{
+	/*
+	 * Make sure the transmit data is empty
+	 */
+	while (!(USART2->SR & SR_TXE)){}
+
+	/*
+	 * Write to transmit data register
+	 */
+	USART2->DR = (ch & 0xFF);
+
 }
 
 static void uart_set_baudrate(uint32_t periph_clk,uint32_t baudrate)
@@ -54,7 +79,7 @@ static void uart_set_baudrate(uint32_t periph_clk,uint32_t baudrate)
 }
 
 
-static void compute_uart_bd(uint32_t periph_clk,uint32_t baudrate)
+static uint16_t compute_uart_bd(uint32_t periph_clk,uint32_t baudrate)
 {
-	((periph_clk+(baudrate/2U))/baudrate);
+	return ((periph_clk+(baudrate/2U))/baudrate);
 }

@@ -87,3 +87,42 @@ The following article explains this exception in detail: https://links.teamdev.c
 
 !ENTRY org.eclipse.cdt.core 1 0 2026-12-06 21:49:13.978
 !MESSAGE Indexed '1_led_driver1' (4 sources, 63 headers) in 1.12 sec: 3,273 declarations; 5,396 references; 0 unresolved inclusions; 2 syntax errors; 2 unresolved names (0.023%)
+
+!ENTRY org.eclipse.cdt.core 1 0 2026-12-07 15:08:56.096
+!MESSAGE Indexed '2_timebase' (5 sources, 64 headers) in 0.953 sec: 3,033 declarations; 4,087 references; 3 unresolved inclusions; 30 syntax errors; 707 unresolved names (9%)
+
+!ENTRY org.eclipse.cdt.core 1 0 2026-12-07 15:49:26.908
+!MESSAGE Indexed '3_blocking_code' (6 sources, 67 headers) in 0.953 sec: 3,470 declarations; 5,726 references; 0 unresolved inclusions; 1 syntax errors; 2 unresolved names (0.022%)
+
+!ENTRY org.eclipse.cdt.core 1 0 2026-12-07 16:03:42.206
+!MESSAGE Indexed '4_blocking_code2' (6 sources, 65 headers) in 1.04 sec: 3,070 declarations; 4,153 references; 3 unresolved inclusions; 30 syntax errors; 707 unresolved names (8.9%)
+
+!ENTRY com.st.stm32cube.ide.mcu.debug 4 0 2026-12-07 16:11:59.178
+!MESSAGE Error - No active DSF-Session. tmpSessionId = 20 (contextManager row 121)
+
+!ENTRY com.st.stm32cube.ide.mcu.debug 4 0 2026-12-07 16:11:59.178
+!MESSAGE Existing sessions are:
+
+!ENTRY com.st.stm32cube.ide.mcu.debug 4 0 2026-12-07 16:11:59.179
+!MESSAGE Error - No active DSF-Session. tmpSessionId = 20 (contextManager row 121)
+
+!ENTRY com.st.stm32cube.ide.mcu.debug 4 0 2026-12-07 16:11:59.180
+!MESSAGE Existing sessions are:
+
+!ENTRY org.eclipse.cdt.dsf.gdb 4 4 2026-12-07 16:40:09.594
+!MESSAGE NullPointerException while trying to calculated source lookup path. This can be ignored if it occurs while terminating a debug session. See Bug 500988.
+!STACK 0
+java.lang.NullPointerException: Cannot read the array length because "containers" is null
+	at org.eclipse.cdt.dsf.gdb.launching.GdbSourceLookupDirector.collectSubstitutionsPaths(GdbSourceLookupDirector.java:102)
+	at org.eclipse.cdt.dsf.gdb.launching.GdbSourceLookupDirector.collectSubstitutionsPaths(GdbSourceLookupDirector.java:146)
+	at org.eclipse.cdt.dsf.gdb.launching.GdbSourceLookupDirector.getSubstitutionsPaths(GdbSourceLookupDirector.java:72)
+	at org.eclipse.cdt.dsf.gdb.service.GDBSourceLookup.getSubstitutionsPaths(GDBSourceLookup.java:124)
+	at org.eclipse.cdt.dsf.gdb.service.GDBSourceLookup.sourceContainersChanged(GDBSourceLookup.java:139)
+	at org.eclipse.cdt.dsf.gdb.launching.GdbSourceLookupParticipant.sourceContainersChangedOnDispatchThread(GdbSourceLookupParticipant.java:120)
+	at org.eclipse.cdt.dsf.gdb.launching.GdbSourceLookupParticipant$1.run(GdbSourceLookupParticipant.java:85)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
